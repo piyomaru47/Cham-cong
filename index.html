@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chấm Công - Ultimate v7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        :root {
+            --bg: #f8fafc; --surface: #ffffff; --surface-subtle: #f1f5f9;
+            --text-main: #0f172a; --text-muted: #64748b; --border: #cbd5e1;
+            --primary: #4f46e5; --primary-light: #e0e7ff;
+            --green: #16a34a; --green-light: #dcfce7;
+            --blue: #2563eb; --blue-light: #dbeafe;
+            --orange: #ea580c; --orange-light: #ffedd5;
+            --red: #dc2626; --red-light: #fee2e2;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+            --bottom-nav-height: 60px;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 10px rgba(0,0,0,0.1);
+            --btn-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); margin: 0; padding: 0; font-size: 13px; line-height: 1.5; min-height: 100vh; padding-bottom: calc(var(--bottom-nav-height) + 20px); }
+
+        .mui-icon { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 18px; line-height: 1; display: inline-block; vertical-align: middle; }
+
+        .header-bar { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm); }
+        .header-title { font-size: 17px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 6px; margin: 0; }
+        
+        .time-selectors { display: flex; gap: 8px; justify-content: center; }
+        .form-select-sm { 
+            border: 1px solid var(--border); background: var(--surface); color: var(--primary); 
+            padding: 9px 30px 9px 16px; min-height: 40px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; 
+            outline: none; cursor: pointer; font-family: 'Inter', sans-serif; box-shadow: var(--btn-shadow);
+            appearance: none; -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18' fill='%234f46e5'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 8px center;
+            text-align: center; transition: 0.15s; width: auto;
+        }
+        .form-select-sm:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+        .app-container { max-width: 1000px; margin: 0 auto; padding: 12px; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottom-nav-height); background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+        .nav-item { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: 'Inter', sans-serif; }
+        .nav-item .mui-icon { font-size: 24px; }
+        .nav-item.active { color: var(--primary); font-weight: 700; }
+        .nav-item.active .mui-icon { font-variation-settings: 'FILL' 1; }
+
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-md); font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font-family: 'Inter', sans-serif; box-shadow: var(--btn-shadow); transition: all 0.15s; white-space: nowrap; }
+        .btn:active { transform: scale(0.96); box-shadow: none; }
+        .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .btn-outline { background: var(--surface); color: var(--primary); border-color: var(--border); }
+        .btn-danger { background: var(--red-light); color: var(--red); border-color: #fca5a5; }
+
+        /* Nút Toggle Dạng Bảng / Dạng Thẻ luôn trên 1 dòng */
+        .view-toggle { display: flex; align-items: center; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 4px; width: 100%; box-shadow: inset 0 1px 2px rgba(0,0,0,0.05); margin-bottom: 12px; white-space: nowrap; }
+        .view-toggle-btn { flex: 1; border: none; background: transparent; padding: 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; font-family: 'Inter', sans-serif; transition: 0.2s; border-radius: var(--radius-sm); white-space: nowrap; }
+        .view-divider { width: 1px; height: 18px; background: var(--border); }
+        .view-toggle-btn.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+        .view-toggle-btn.active + .view-divider, .view-divider:has(+ .view-toggle-btn.active) { opacity: 0; }
+
+        .tools-row { display: flex; gap: 8px; width: 100%; margin-bottom: 12px; }
+        .tools-row .btn { flex: 1; }
+
+        .control-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 12px; display: none; box-shadow: var(--shadow-sm); }
+        .control-panel.open { display: block; }
+        .check-list-container { max-height: 160px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; padding: 8px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 12px; }
+        .check-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; background: var(--surface); padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer; box-shadow: var(--shadow-sm); }
+        .check-item input { margin: 0; }
+
+        .card-date-sticky { position: sticky; top: 65px; z-index: 35; background: var(--bg); padding-top: 6px; margin: -6px -2px 8px; border-bottom: 1px solid var(--border); box-shadow: 0 5px 10px rgba(15,23,42,0.06); }
+        .day-strip { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 0; scrollbar-width: none; }
+        .day-strip::-webkit-scrollbar { display: none; }
+        .day-chip { flex: 0 0 auto; width: 48px; padding: 8px 4px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); text-align: center; cursor: pointer; transition: 0.1s; box-shadow: var(--shadow-sm); }
+        .day-chip .dow { font-size: 10px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 2px;}
+        .day-chip .num { font-size: 16px; font-weight: 700; color: var(--text-main); }
+        .day-chip.sunday { background: var(--red-light); border-color: #fecaca; }
+        .day-chip.sunday .dow, .day-chip.sunday .num { color: var(--red); }
+        .day-chip.active { background: var(--primary); border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 6px 12px rgba(79,70,229,0.25); }
+        .day-chip.active .dow, .day-chip.active .num { color: #fff; }
+
+        .emp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-md); }
+        .emp-card-header { display: flex; justify-content: space-between; align-items: center; }
+        .emp-name-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+        .emp-name { font-size: 15px; font-weight: 700; color: var(--text-main); }
+        
+        .btn-light-cal { background: var(--surface-subtle); border: 1px solid var(--border); color: var(--primary); border-radius: var(--radius-md); padding: 9px 16px; min-width: 82px; min-height: 38px; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font-family: 'Inter', sans-serif; box-shadow: var(--shadow-sm); transition: 0.15s; margin-left: auto; }
+        .btn-light-cal:active { transform: scale(0.95); }
+        
+        .att-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .att-pill-group { display: flex; background: var(--surface-subtle); border-radius: var(--radius-md); border: 1px solid var(--border); overflow: hidden; flex: 1; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); }
+        .att-pill { flex: 1; border: none; background: transparent; padding: 10px 2px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-right: 1px solid var(--border); font-family: 'Inter', sans-serif; transition: 0.2s; }
+        .att-pill:last-child { border-right: none; }
+        .att-pill.active-full { background: var(--green); color: #fff; box-shadow: 0 2px 4px rgba(22,163,74,0.3); }
+        .att-pill.active-half { background: var(--blue); color: #fff; box-shadow: 0 2px 4px rgba(37,99,235,0.3); }
+        .att-pill.active-zero { background: var(--border); color: #000; }
+
+        .ot-input { width: 64px; padding: 8px; text-align: center; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 14px; font-weight: 700; color: var(--primary); outline: none; font-family: 'Inter', sans-serif; box-shadow: inset 0 1px 2px rgba(0,0,0,0.05); transition: 0.2s;}
+        .ot-input:focus { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 2px var(--primary-light); }
+
+        .table-wrapper { width: 100%; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); max-height: calc(100vh - 220px); box-shadow: var(--shadow-md); position: relative; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: max-content; white-space: nowrap; }
+        th { position: sticky; top: 0; z-index: 8; background: var(--surface-subtle); border-right: 1px solid #94a3b8; border-bottom: 1px solid #94a3b8; padding: 10px 6px; font-weight: 600; color: var(--text-muted); text-align: center; white-space: nowrap;}
+        td { position: relative; z-index: 1; background: #fff; padding: 8px 6px; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; text-align: center; white-space: nowrap; }
+        tbody tr:hover td { background-color: var(--surface-subtle); }
+        
+        .col-sticky-1 { position: sticky; left: 0; z-index: 10; background: #fff; width: 34px; }
+        .col-sticky-2 { position: sticky; left: 34px; z-index: 10; background: #fff; width: 140px; text-align: left !important; padding-left: 10px !important; font-weight: 700; }
+        .col-sticky-3 { position: sticky; left: 174px; z-index: 10; background: #fff; width: 56px; font-weight: 600; box-shadow: 2px 0 4px -2px rgba(0,0,0,0.12); }
+        thead .col-sticky-1, thead .col-sticky-2, thead .col-sticky-3 { z-index: 12; background: var(--surface-subtle); }
+        
+        .day-col { width: 42px; min-width: 42px; max-width: 42px; }
+        .btn-att-tbl { width: 28px; min-width: 28px; max-width: 28px; height: 28px; min-height: 28px; max-height: 28px; padding: 0; border-radius: var(--radius-sm); border: 1px solid var(--border); background: #fff; font-size: 12px; line-height: 28px; font-weight: 700; color: var(--text-muted); cursor: pointer; display: inline-flex; justify-content: center; align-items: center; margin: 0 auto; box-shadow: none; transform: none !important; transition: background-color .15s, color .15s, border-color .15s; }
+        .btn-att-tbl:active { transform: none !important; }
+        .btn-att-tbl.full { background: var(--green); color: #fff; border-color: var(--green); }
+        .btn-att-tbl.half { background: var(--blue); color: #fff; border-color: var(--blue); }
+        .ot-tbl-input { width: 34px; min-width:34px; max-width:34px; height: 28px; text-align: center; border: 1px solid transparent; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; color: var(--primary); background: transparent; outline: none; }
+        .ot-tbl-input.has-val { background: var(--primary-light); border-color: #a5b4fc; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15,23,42,0.6); z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(4px); }
+        .modal-overlay.open { display: flex; }
+        .modal-content { background: var(--surface); border-radius: var(--radius-lg); width: 100%; max-width: 400px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        
+        .legend-box { display: flex; gap: 12px; flex-wrap: wrap; background: var(--surface-subtle); padding: 12px; border-radius: var(--radius-md); font-size: 12px; font-weight: 600; margin-top: 16px; justify-content: center;}
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .dot { width: 12px; height: 12px; border-radius: 3px; }
+        
+        .payroll-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow-md); position: relative; }
+        .payroll-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; margin-top: 12px; }
+        .payroll-item { background: var(--surface-subtle); border-radius: var(--radius-md); padding: 8px 12px; border: 1px solid var(--border); }
+        .payroll-item label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+        .payroll-item span { font-size: 14px; font-weight: 700; color: var(--text-main); }
+        
+        .form-control { width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 14px; font-family: 'Inter', sans-serif; outline: none; transition: 0.15s; box-shadow: inset 0 1px 2px rgba(0,0,0,0.02); }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        
+        .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1e293b; color: #fff; padding: 12px 20px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 999; box-shadow: var(--shadow-md); }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        .inline-edit { border: 1px solid transparent; background: transparent; padding: 6px; font-size: 13px; font-weight: 600; color: var(--text-main); border-radius: var(--radius-sm); outline: none; transition: 0.15s; width: 100%; font-family: 'Inter', sans-serif;}
+        .inline-edit:hover, .inline-edit:focus { border-color: var(--border); background: var(--surface-subtle); }
+    </style>
+</head>
+<body>
+
+<header class="header-bar">
+    <div class="header-title">
+        <span id="headerTabIcon" class="mui-icon" style="font-size: 24px;">calendar_month</span>
+        <span id="headerTabTitle">Chấm Công</span>
+    </div>
+    <div class="time-selectors">
+        <select id="selectMonth" class="form-select-sm" onchange="changeTime()"></select>
+        <select id="selectYear" class="form-select-sm" onchange="changeTime()"></select>
+    </div>
+</header>
+
+<main class="app-container">
+    
+    <!-- TAB 1: CHẤM CÔNG -->
+    <section id="tab-grid" class="tab-pane active">
+        <!-- Nút Toggle Thẻ / Bảng trên cùng 1 dòng -->
+        <div class="view-toggle">
+            <button id="btnViewCard" class="view-toggle-btn active" onclick="switchView('card')">Dạng Thẻ</button>
+            <div class="view-divider"></div>
+            <button id="btnViewTable" class="view-toggle-btn" onclick="switchView('table')">Dạng Bảng</button>
+        </div>
+        
+        <!-- Các nút chức năng dàn ngang bằng nhau -->
+        <div class="tools-row">
+            <button class="btn btn-outline" onclick="togglePanel('bulkPanel')"><span class="mui-icon">edit_square</span> Hàng Loạt</button>
+            <button class="btn btn-outline" onclick="togglePanel('filterPanel')"><span class="mui-icon">filter_alt</span> Lọc NV</button>
+            <button class="btn btn-outline" onclick="takeScreenshot()"><span class="mui-icon">photo_camera</span> Chụp Ảnh</button>
+        </div>
+
+        <div id="bulkPanel" class="control-panel">
+            <div style="font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between;">
+                <span>Chấm Công Hàng Loạt</span>
+                <span id="bulkCount" style="color:var(--primary); font-size:12px;">Đã chọn 0</span>
+            </div>
+            <div class="tools-row" style="margin-bottom:12px;">
+                <button class="btn" onclick="setBulkSelect(true)">Chọn Tất Cả</button>
+                <button class="btn" onclick="setBulkSelect(false)">Bỏ Chọn</button>
+            </div>
+            <div id="bulkChecklist" class="check-list-container"></div>
+            
+            <div style="display:flex; gap:10px; align-items:center; margin-top:12px;">
+                <select id="bulkDay" class="form-control" style="flex:1; padding-right:8px;"></select>
+                <select id="bulkAttVal" class="form-control" style="flex:1.2; padding-right:8px;">
+                    <option value="">--Công--</option>
+                    <option value="1">1 Công</option>
+                    <option value="0.5">0.5 Công</option>
+                    <option value="0">Nghỉ (0)</option>
+                </select>
+                <input type="number" id="bulkOtVal" class="form-control" placeholder="TC(h)" style="width:70px;" step="0.5" min="0">
+            </div>
+            <button class="btn btn-primary" style="width:100%; margin-top:10px; padding: 10px;" onclick="applyBulk()">Áp Dụng</button>
+        </div>
+
+        <div id="filterPanel" class="control-panel">
+            <div style="font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between;">
+                <span>Lọc Nhân Viên Hiển Thị</span>
+                <span id="filterCount" style="color:var(--primary); font-size:12px;">Đang hiện toàn bộ</span>
+            </div>
+            <div class="tools-row" style="margin-bottom:12px;">
+                <button class="btn" onclick="setDisplaySelect(true)">Hiện Tất Cả</button>
+                <button class="btn" onclick="setDisplaySelect(false)">Ẩn Tất Cả</button>
+            </div>
+            <div id="displayChecklist" class="check-list-container"></div>
+        </div>
+
+        <div id="viewCardContainer">
+            <div class="card-date-sticky">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding: 0 4px;">
+                    <span style="font-size:13px; font-weight:600; color:var(--text-muted);">
+                        Đang chọn: <strong id="currentSelectedDateLabel" style="color:var(--primary); font-size: 14px;">Hôm nay</strong>
+                    </span>
+                    <button class="btn btn-outline" style="padding:6px 12px; font-size:11px;" onclick="selectToday()">Về Hôm Nay</button>
+                </div>
+                <div class="day-strip" id="dayStrip"></div>
+            </div>
+            <div id="empCardsWrapper"></div>
+        </div>
+
+        <div id="viewTableContainer" style="display:none;">
+            <div class="table-wrapper" id="captureTableArea">
+                <table id="gridTable">
+                    <thead id="gridHead"></thead>
+                    <tbody id="gridBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 2: BẢNG LƯƠNG -->
+    <section id="tab-payroll" class="tab-pane">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div style="font-weight:700; font-size:16px;">Phiếu Lương <span class="month-label" style="font-size:13px; color:var(--text-muted);"></span></div>
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline" onclick="openPayrollCaptureModal()"><span class="mui-icon">photo_camera</span> Chụp Bảng Lương</button>
+                <button class="btn btn-outline" onclick="togglePanel('payrollFilterPanel')"><span class="mui-icon">filter_alt</span> Lọc NV</button>
+            </div>
+        </div>
+        
+        <div id="payrollFilterPanel" class="control-panel">
+            <div style="font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between;">
+                <span>Lọc NV Tính Lương</span>
+                <span id="payrollFilterCount" style="color:var(--primary); font-size:12px;">Đang hiện toàn bộ</span>
+            </div>
+            <div class="tools-row" style="margin-bottom:12px;">
+                <button class="btn" onclick="setPayrollSelect(true)">Hiện Tất Cả</button>
+                <button class="btn" onclick="setPayrollSelect(false)">Bỏ Chọn</button>
+            </div>
+            <div id="payrollChecklist" class="check-list-container"></div>
+        </div>
+
+        <!-- TỔNG CHI THAY CHO TỔNG THỰC NHẬN -->
+        <div class="control-panel open" style="background:var(--orange-light); border-color:#fed7aa; margin-bottom:16px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <span style="font-size:12px; font-weight:700; color:#9a3412;">TỔNG CHI</span>
+                    <div id="grandTotalNetPay" style="font-size:22px; font-weight:800; color:#c2410c;">0 đ</div>
+                </div>
+                <div style="text-align:right; font-size:13px; color:#9a3412; line-height: 1.6;">
+                    <div>Tổng công: <strong id="grandTotalDays">0</strong></div>
+                    <div>Tổng ứng: <strong id="grandTotalAdv">0 đ</strong></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Các Thẻ Lương của từng NV -->
+        <div id="payrollWrapper"></div>
+    </section>
+
+    <!-- TAB 3: TẠM ỨNG -->
+    <section id="tab-advance" class="tab-pane">
+        <div class="control-panel open">
+            <div style="font-weight:700; margin-bottom:16px; font-size: 15px; display:flex; align-items:center; gap:8px;"><span class="mui-icon" style="color:var(--red);">add_card</span> Thêm Khoản Ứng</div>
+            <form id="formAdvance" style="display:flex; flex-direction:column; gap:12px;">
+                <select id="advEmp" class="form-control" required></select>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                    <input type="date" id="advDate" class="form-control" required>
+                    <input type="text" id="advAmount" class="form-control" required placeholder="Số tiền (VNĐ, có thể âm)" oninput="formatSignedInputMoney(this)">
+                </div>
+                <input type="text" id="advNote" class="form-control" placeholder="Ghi chú">
+                <button type="submit" class="btn btn-primary" style="padding: 12px;"><span class="mui-icon">add</span> Thêm Tạm Ứng</button>
+            </form>
+        </div>
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:24px 0 12px;">
+            <div style="font-weight:700; font-size: 15px;">Lịch Sử Ứng <span class="month-label"></span></div>
+            <div id="tabAdvanceTotal" style="color:var(--red); font-weight:800; font-size: 16px;">0 đ</div>
+        </div>
+        <div id="advList"></div>
+    </section>
+
+    <!-- TAB 4: NHÂN VIÊN -->
+    <section id="tab-employees" class="tab-pane">
+        <div class="control-panel open">
+            <div style="font-weight:700; margin-bottom:16px; font-size: 15px; display:flex; align-items:center; gap:8px;"><span class="mui-icon" style="color:var(--primary);">person_add</span> Thêm Nhân Viên Mới</div>
+            <form id="formEmployee" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                <input type="text" id="empName" class="form-control" required placeholder="Tên Nhân Viên" style="grid-column: span 2;">
+                <input type="text" id="empCCCD" class="form-control" placeholder="CCCD">
+                <input type="text" id="empPhone" class="form-control" placeholder="SĐT">
+                <input type="text" id="empRate" class="form-control" required placeholder="Lương ngày (VNĐ)" oninput="formatInputMoney(this)">
+                <input type="text" id="empOt" class="form-control" required placeholder="Lương TC/h (VNĐ)" oninput="formatInputMoney(this)">
+                <button type="submit" class="btn btn-primary" style="grid-column: span 2; padding: 12px;"><span class="mui-icon">save</span> Lưu Nhân Viên</button>
+            </form>
+        </div>
+        
+        <div style="font-weight:700; font-size: 15px; margin:24px 0 12px;">Danh Sách Nhân Viên (Sửa trực tiếp)</div>
+        <div id="empList"></div>
+    </section>
+
+</main>
+
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('tab-grid', this)"><span class="mui-icon">edit_calendar</span>Chấm Công</button>
+    <button class="nav-item" onclick="switchTab('tab-payroll', this)"><span class="mui-icon">payments</span>Lương</button>
+    <button class="nav-item" onclick="switchTab('tab-advance', this)"><span class="mui-icon">receipt_long</span>Tạm Ứng</button>
+    <button class="nav-item" onclick="switchTab('tab-employees', this)"><span class="mui-icon">manage_accounts</span>Nhân Viên</button>
+</nav>
+
+<!-- MODAL LỊCH CÁ NHÂN -->
+<div id="calModal" class="modal-overlay" onclick="closeCalModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div>
+                <div id="calModalName" style="font-size:16px; font-weight:700; color: var(--text-main);">Tên NV</div>
+                <div id="calModalMonth" style="font-size:12px; color:var(--text-muted);">Tháng</div>
+            </div>
+            <button class="btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="closeCalModal()">Đóng</button>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; text-align:center; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:10px;">
+            <div style="color:var(--red);">CN</div><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div>
+        </div>
+        <div id="calModalDays" style="display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; text-align:center;"></div>
+        
+        <div class="legend-box">
+            <div class="legend-item"><div class="dot" style="background:var(--green-light); border:1px solid var(--green);"></div> 1 Công</div>
+            <div class="legend-item"><div class="dot" style="background:var(--blue-light); border:1px solid var(--blue);"></div> 0.5 Công</div>
+            <div class="legend-item"><div class="dot" style="background:var(--surface-subtle); border:1px solid var(--border);"></div> Nghỉ</div>
+            <div class="legend-item" style="color:var(--blue); font-weight:700;">+h TC</div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CHỤP BẢNG LƯƠNG -->
+<div id="payrollCaptureModal" class="modal-overlay" onclick="closePayrollCaptureModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div><div style="font-size:16px; font-weight:700;">Chụp Bảng Lương</div><div style="font-size:12px; color:var(--text-muted);">Chọn từng người hoặc toàn bộ</div></div>
+            <button class="btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="closePayrollCaptureModal()">Đóng</button>
+        </div>
+        <div class="tools-row" style="margin-bottom:12px;">
+            <button class="btn btn-outline" onclick="setCapturePayrollSelect(true)">Chọn Tất Cả</button>
+            <button class="btn btn-outline" onclick="setCapturePayrollSelect(false)">Bỏ Chọn</button>
+        </div>
+        <div id="capturePayrollChecklist" class="check-list-container" style="max-height:260px;"></div>
+        <button class="btn btn-outline" style="width:100%; padding:11px;" onclick="captureSelectedPayrollCards()"><span class="mui-icon">photo_camera</span> Chụp Các Phiếu Đã Chọn</button>
+    </div>
+</div>
+
+<div id="toast" class="toast">Thành công!</div>
+
+<script>
+    // --- Data & Init ---
+    let employees = JSON.parse(localStorage.getItem('sys_employees')) || [];
+    let gridData = JSON.parse(localStorage.getItem('sys_grid_data')) || {};
+    let advData = JSON.parse(localStorage.getItem('sys_advances')) || [];
+    let monthlyRates = JSON.parse(localStorage.getItem('sys_monthly_rates')) || {};
+    
+    let currentView = 'card';
+    let selectedDay = new Date().getDate();
+    let bulkSelected = new Set(employees.map(e => e.id));
+    let displaySelected = new Set(employees.map(e => e.id));
+    let payrollSelected = new Set(employees.map(e => e.id));
+    let capturePayrollSelected = new Set(employees.map(e => e.id));
+
+    const sMonth = document.getElementById('selectMonth');
+    const sYear = document.getElementById('selectYear');
+    const today = new Date();
+    for (let m=1; m<=12; m++) {
+        const v = String(m).padStart(2,'0');
+        sMonth.innerHTML += `<option value="${v}" ${m===(today.getMonth()+1)?'selected':''}>Tháng ${v}</option>`;
+    }
+    for (let y=2024; y<=2030; y++) {
+        sYear.innerHTML += `<option value="${y}" ${y===today.getFullYear()?'selected':''}>Năm ${y}</option>`;
+    }
+
+    function getMonthStr() { return `${sYear.value}-${sMonth.value}`; }
+    function changeTime() {
+        const [y,m] = getMonthStr().split('-').map(Number);
+        const max = new Date(y,m,0).getDate();
+        if(selectedDay>max) selectedDay = max;
+        renderAll();
+    }
+    
+    function selectToday() {
+        const t = new Date();
+        if (sMonth.value == String(t.getMonth()+1).padStart(2,'0') && sYear.value == t.getFullYear()) {
+            selectedDay = t.getDate();
+            renderMainView();
+        } else {
+            showToast('Bạn đang chọn tháng khác!');
+        }
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.innerText = msg;
+        t.classList.add('show');
+        setTimeout(()=>t.classList.remove('show'), 2500);
+    }
+
+    function formatMoney(n) { return Math.round(n).toLocaleString('vi-VN') + ' đ'; }
+    function formatInputMoney(input) {
+        let val = input.value.replace(/\D/g, '');
+        if (val === '') { input.value = ''; return; }
+        // Gỡ bỏ hoàn toàn giới hạn
+        let num = parseInt(val, 10);
+        if(num > 999999999) num = 999999999;
+        input.value = num.toLocaleString('vi-VN');
+    }
+    function formatSignedInputMoney(input) {
+        const raw = String(input.value || '');
+        const isNegative = raw.trim().startsWith('-');
+        let digits = raw.replace(/\D/g, '');
+        if (digits === '') { input.value = isNegative ? '-' : ''; return; }
+        let num = parseInt(digits, 10);
+        if (num > 999999999) num = 999999999;
+        input.value = (isNegative ? '-' : '') + num.toLocaleString('vi-VN');
+    }
+
+    function parseMoney(valStr) {
+        if (!valStr) return 0;
+        return parseFloat(String(valStr).replace(/\./g, '').replace(/,/g, '').replace(/\D/g, '')) || 0;
+    }
+
+    function parseSignedMoney(valStr) {
+        if (!valStr) return 0;
+        const raw = String(valStr).trim();
+        const sign = raw.startsWith('-') ? -1 : 1;
+        const digits = raw.replace(/\D/g, '');
+        return sign * (parseFloat(digits) || 0);
+    }
+
+    function getEmpRateForMonth(empId, month) {
+        const emp = employees.find(e => e.id === empId);
+        if (!emp) return { rate: 0, otRate: 0 };
+        return (monthlyRates[month] && monthlyRates[month][empId]) ? monthlyRates[month][empId] : { rate: emp.defaultRate, otRate: emp.defaultOt };
+    }
+
+    function switchView(view) {
+        currentView = view;
+        document.getElementById('btnViewCard').classList.toggle('active', view === 'card');
+        document.getElementById('btnViewTable').classList.toggle('active', view === 'table');
+        document.getElementById('viewCardContainer').style.display = view === 'card' ? 'block' : 'none';
+        document.getElementById('viewTableContainer').style.display = view === 'table' ? 'block' : 'none';
+        renderMainView();
+    }
+
+    function togglePanel(id) { document.getElementById(id).classList.toggle('open'); }
+    function switchTab(id, btn) {
+        document.querySelectorAll('.tab-pane').forEach(el=>el.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+
+        const tabInfo = {
+            'tab-grid': { title: 'Chấm Công', icon: 'calendar_month' },
+            'tab-payroll': { title: 'Lương', icon: 'payments' },
+            'tab-advance': { title: 'Tạm Ứng', icon: 'receipt_long' },
+            'tab-employees': { title: 'Nhân Viên', icon: 'manage_accounts' }
+        };
+        const info = tabInfo[id] || tabInfo['tab-grid'];
+        document.getElementById('headerTabTitle').innerText = info.title;
+        document.getElementById('headerTabIcon').innerText = info.icon;
+        document.title = `${info.title} - Chấm Công`;
+
+        renderAll();
+    }
+
+    function syncSelections() {
+        const valid = new Set(employees.map(e=>e.id));
+        bulkSelected = new Set([...bulkSelected].filter(id=>valid.has(id)));
+        displaySelected = new Set([...displaySelected].filter(id=>valid.has(id)));
+        payrollSelected = new Set([...payrollSelected].filter(id=>valid.has(id)));
+        capturePayrollSelected = new Set([...capturePayrollSelected].filter(id=>valid.has(id)));
+        if(bulkSelected.size===0 && employees.length>0) bulkSelected = new Set(valid);
+        if(displaySelected.size===0 && employees.length>0) displaySelected = new Set(valid);
+        if(payrollSelected.size===0 && employees.length>0) payrollSelected = new Set(valid);
+        if(capturePayrollSelected.size===0 && employees.length>0) capturePayrollSelected = new Set(valid);
+    }
+
+    function renderAll() {
+        document.querySelectorAll('.month-label').forEach(el=>el.innerText = `(${sMonth.value}/${sYear.value})`);
+        syncSelections();
+        renderChecklists();
+        
+        const advEmp = document.getElementById('advEmp');
+        advEmp.innerHTML = '';
+        employees.forEach(e => advEmp.innerHTML += `<option value="${e.id}">${e.name}</option>`);
+        
+        renderMainView();
+        renderPayroll();
+        renderAdvances();
+        renderEmployees();
+    }
+
+    function renderChecklists() {
+        const bList = document.getElementById('bulkChecklist');
+        const dList = document.getElementById('displayChecklist');
+        const pList = document.getElementById('payrollChecklist');
+        bList.innerHTML = ''; dList.innerHTML = ''; pList.innerHTML = '';
+        
+        employees.forEach(emp => {
+            bList.innerHTML += `<label class="check-item"><input type="checkbox" ${bulkSelected.has(emp.id)?'checked':''} onchange="toggleBulk('${emp.id}', this.checked)"> ${emp.name}</label>`;
+            dList.innerHTML += `<label class="check-item"><input type="checkbox" ${displaySelected.has(emp.id)?'checked':''} onchange="toggleDisplay('${emp.id}', this.checked)"> ${emp.name}</label>`;
+            pList.innerHTML += `<label class="check-item"><input type="checkbox" ${payrollSelected.has(emp.id)?'checked':''} onchange="togglePayrollSel('${emp.id}', this.checked)"> ${emp.name}</label>`;
+        });
+        
+        document.getElementById('bulkCount').innerText = `Đã chọn ${bulkSelected.size}`;
+        document.getElementById('filterCount').innerText = `Hiện ${displaySelected.size}/${employees.length}`;
+        document.getElementById('payrollFilterCount').innerText = `Hiện ${payrollSelected.size}/${employees.length}`;
+        
+        const bDay = document.getElementById('bulkDay');
+        const [y,m] = getMonthStr().split('-').map(Number);
+        const max = new Date(y,m,0).getDate();
+        bDay.innerHTML = '';
+        for(let d=1; d<=max; d++) bDay.innerHTML += `<option value="${d}" ${d===selectedDay?'selected':''}>Ngày ${d}</option>`;
+    }
+
+    function toggleBulk(id, checked) { checked ? bulkSelected.add(id) : bulkSelected.delete(id); renderChecklists(); }
+    function setBulkSelect(val) { bulkSelected = val ? new Set(employees.map(e=>e.id)) : new Set(); renderChecklists(); }
+    function toggleDisplay(id, checked) { checked ? displaySelected.add(id) : displaySelected.delete(id); renderChecklists(); renderMainView(); }
+    function setDisplaySelect(val) { displaySelected = val ? new Set(employees.map(e=>e.id)) : new Set(); renderChecklists(); renderMainView(); }
+    function togglePayrollSel(id, checked) { checked ? payrollSelected.add(id) : payrollSelected.delete(id); renderChecklists(); renderPayroll(); }
+    function setPayrollSelect(val) { payrollSelected = val ? new Set(employees.map(e=>e.id)) : new Set(); renderChecklists(); renderPayroll(); }
+
+    function applyBulk() {
+        if(bulkSelected.size===0) return showToast('Chưa chọn NV nào!');
+        const mStr = getMonthStr();
+        const day = document.getElementById('bulkDay').value;
+        const cVal = document.getElementById('bulkAttVal').value;
+        const oVal = document.getElementById('bulkOtVal').value;
+        if(!gridData[mStr]) gridData[mStr] = {};
+        bulkSelected.forEach(id => {
+            if(cVal !== "") gridData[mStr][`${id}_${day}_cong`] = Number(cVal);
+            if(oVal !== "") gridData[mStr][`${id}_${day}_tc`] = Number(oVal);
+        });
+        localStorage.setItem('sys_grid_data', JSON.stringify(gridData));
+        showToast('Đã áp dụng hàng loạt!');
+        renderMainView();
+    }
+
+    function renderMainView() {
+        if(currentView === 'card') {
+            document.getElementById('currentSelectedDateLabel').innerText = `${selectedDay}/${sMonth.value}/${sYear.value}`;
+            renderDayStrip();
+            renderEmpCards();
+        } else {
+            renderTable();
+        }
+    }
+
+    function renderDayStrip() {
+        const c = document.getElementById('dayStrip');
+        const [y,m] = getMonthStr().split('-').map(Number);
+        const max = new Date(y,m,0).getDate();
+        c.innerHTML = '';
+        const days = ['CN','T2','T3','T4','T5','T6','T7'];
+        for(let d=1; d<=max; d++) {
+            const isSun = new Date(y,m-1,d).getDay()===0;
+            c.innerHTML += `
+                <div class="day-chip ${isSun?'sunday':''} ${d===selectedDay?'active':''}" onclick="selectedDay=${d}; renderMainView();">
+                    <span class="dow">${days[new Date(y,m-1,d).getDay()]}</span>
+                    <span class="num">${d}</span>
+                </div>`;
+        }
+        setTimeout(() => {
+            const activeEl = c.querySelector('.day-chip.active');
+            if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }, 50);
+    }
+
+    function renderEmpCards() {
+        const c = document.getElementById('empCardsWrapper');
+        c.innerHTML = '';
+        const mStr = getMonthStr();
+        const curD = gridData[mStr] || {};
+        const visible = employees.filter(e => displaySelected.has(e.id));
+        if(visible.length===0) { c.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">Không có nhân viên hiển thị</div>'; return; }
+
+        visible.forEach(emp => {
+            const vC = curD[`${emp.id}_${selectedDay}_cong`] ?? 0;
+            const vT = curD[`${emp.id}_${selectedDay}_tc`] || '';
+            let totalC = 0, totalT = 0;
+            const [year, month] = mStr.split('-').map(Number);
+            const maxDay = new Date(year, month, 0).getDate();
+            for (let d = 1; d <= maxDay; d++) {
+                totalC += Number(curD[`${emp.id}_${d}_cong`] ?? 0);
+                totalT += Number(curD[`${emp.id}_${d}_tc`] || 0);
+            }
+            c.innerHTML += `
+                <div class="emp-card">
+                    <div class="emp-card-header">
+                        <div class="emp-name-wrap">
+                            <div>
+                                <div class="emp-name">${emp.name}</div>
+                                <div style="margin-top:3px; font-size:11px; font-weight:700; color:var(--text-muted);">
+                                    <span style="color:var(--green);">${totalC} công</span>
+                                    <span style="margin:0 5px;">•</span>
+                                    <span style="color:var(--blue);">${totalT} giờ TC</span>
+                                </div>
+                            </div>
+                            <button class="btn-light-cal" onclick="openCalModal('${emp.id}')"><span class="mui-icon" style="font-size:16px;">calendar_month</span> Lịch</button>
+                        </div>
+                    </div>
+                    <div class="att-actions">
+                        <div class="att-pill-group">
+                            <button class="att-pill ${vC===1?'active-full':''}" onclick="setVal('${emp.id}','cong',1)">1 Công</button>
+                            <button class="att-pill ${vC===0.5?'active-half':''}" onclick="setVal('${emp.id}','cong',0.5)">½ Công</button>
+                            <button class="att-pill ${vC===0?'active-zero':''}" onclick="setVal('${emp.id}','cong',0)">Nghỉ</button>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="font-size:12px; font-weight:700; color:var(--text-muted);">TC</span>
+                            <input type="number" step="0.5" class="ot-input" value="${vT}" placeholder="-" onchange="setVal('${emp.id}','tc',this.value)">
+                        </div>
+                    </div>
+                </div>`;
+        });
+    }
+
+    function renderTable() {
+        const thead = document.getElementById('gridHead');
+        const tbody = document.getElementById('gridBody');
+        const mStr = getMonthStr();
+        const [y,m] = mStr.split('-').map(Number);
+        const max = new Date(y,m,0).getDate();
+        const days = ['CN','T2','T3','T4','T5','T6','T7'];
+        
+        let thHtml = `<tr><th class="col-sticky-1">#</th><th class="col-sticky-2">Tên</th><th class="col-sticky-3">Loại</th>`;
+        for(let d=1; d<=max; d++) {
+            const isSun = new Date(y,m-1,d).getDay()===0;
+            thHtml += `<th class="day-col" style="${isSun?'color:var(--red);background:var(--red-light);':''}">${d}<br><span style="font-size:9px; font-weight:normal;">${days[new Date(y,m-1,d).getDay()]}</span></th>`;
+        }
+        thead.innerHTML = thHtml + `</tr>`;
+        tbody.innerHTML = '';
+        
+        const visible = employees.filter(e => displaySelected.has(e.id));
+        const curD = gridData[mStr] || {};
+        
+        visible.forEach((emp, i) => {
+            let sC=0, sT=0;
+            for(let d=1; d<=max; d++) {
+                sC += Number(curD[`${emp.id}_${d}_cong`] ?? 0);
+                sT += Number(curD[`${emp.id}_${d}_tc`] || 0);
+            }
+            const nameCell = `<div style="line-height:1.35;">
+                <div style="font-weight:700;">${emp.name}</div>
+                <div style="margin-top:3px; font-size:10px; font-weight:700; white-space:normal;">
+                    <span style="color:var(--green);">${sC} công</span>
+                    <span style="color:var(--text-muted); margin:0 3px;">•</span>
+                    <span style="color:var(--blue);">${sT}h TC</span>
+                </div>
+            </div>`;
+            let rC = `<tr><td rowspan="2" class="col-sticky-1">${i+1}</td><td rowspan="2" class="col-sticky-2">${nameCell}</td><td class="col-sticky-3" style="color:var(--green);">Công</td>`;
+            let rT = `<tr><td class="col-sticky-3" style="color:var(--blue);">T.Ca</td>`;
+            for(let d=1; d<=max; d++) {
+                const isSun = new Date(y,m-1,d).getDay()===0;
+                const vC = curD[`${emp.id}_${d}_cong`] ?? 0;
+                const vT = curD[`${emp.id}_${d}_tc`] || '';
+                
+                let bClass = vC===1 ? 'full' : (vC===0.5 ? 'half' : '');
+                let bText = vC===1 ? '1' : (vC===0.5 ? '½' : '');
+                
+                rC += `<td class="day-col" style="${isSun?'background:var(--red-light)':''}"><div class="btn-att-tbl ${bClass}" onclick="cycleAtt('${emp.id}',${d})">${bText}</div></td>`;
+                rT += `<td class="day-col" style="${isSun?'background:var(--red-light)':''}"><input type="number" class="ot-tbl-input ${vT?'has-val':''}" value="${vT}" onchange="setVal2('${emp.id}',${d},'tc',this.value)"></td>`;
+            }
+            rC += `</tr>`;
+            rT += `</tr>`;
+            tbody.innerHTML += rC + rT;
+        });
+    }
+
+    function cycleAtt(id, d) {
+        const mStr = getMonthStr();
+        if(!gridData[mStr]) gridData[mStr] = {};
+        const v = gridData[mStr][`${id}_${d}_cong`] ?? 0;
+        gridData[mStr][`${id}_${d}_cong`] = v===0 ? 1 : (v===1 ? 0.5 : 0);
+        localStorage.setItem('sys_grid_data', JSON.stringify(gridData));
+        renderTable();
+    }
+    function setVal2(id, d, type, val) {
+        const mStr = getMonthStr();
+        if(!gridData[mStr]) gridData[mStr] = {};
+        let num = parseFloat(val)||0;
+        if(num<0) num=0; if(num>12) num=12;
+        gridData[mStr][`${id}_${d}_${type}`] = num;
+        localStorage.setItem('sys_grid_data', JSON.stringify(gridData));
+        renderTable();
+    }
+    function setVal(id, type, val) {
+        const mStr = getMonthStr();
+        if(!gridData[mStr]) gridData[mStr] = {};
+        let num = parseFloat(val)||0;
+        if(type==='tc' && num<0) num=0;
+        if(type==='tc' && num>12) num=12;
+        gridData[mStr][`${id}_${selectedDay}_${type}`] = num;
+        localStorage.setItem('sys_grid_data', JSON.stringify(gridData));
+        renderEmpCards();
+    }
+
+    function openCalModal(id) {
+        const emp = employees.find(e=>e.id===id);
+        if(!emp) return;
+        document.getElementById('calModalName').innerText = emp.name;
+        document.getElementById('calModalMonth').innerText = `Tháng ${sMonth.value}/${sYear.value}`;
+        
+        const mStr = getMonthStr();
+        const [y,m] = mStr.split('-').map(Number);
+        const max = new Date(y,m,0).getDate();
+        const firstDow = new Date(y,m-1,1).getDay();
+        const c = document.getElementById('calModalDays');
+        c.innerHTML = '';
+        for(let i=0; i<firstDow; i++) c.innerHTML += `<div></div>`;
+        
+        const curD = gridData[mStr]||{};
+        for(let d=1; d<=max; d++) {
+            const vC = curD[`${id}_${d}_cong`] ?? 0;
+            const vT = curD[`${id}_${d}_tc`] || '';
+            const bgC = vC===1 ? 'var(--green-light)' : (vC===0.5 ? 'var(--blue-light)' : 'var(--surface-subtle)');
+            const bC = vC===1 ? 'var(--green)' : (vC===0.5 ? 'var(--blue)' : 'var(--border)');
+            
+            c.innerHTML += `
+                <div style="background:${bgC}; border:1px solid ${bC}; border-radius:6px; height: 50px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding: 6px 0; cursor:pointer;" onclick="closeCalModal(); selectedDay=${d}; switchView('card'); renderMainView();">
+                    <div style="font-size:12px; color:var(--text-main); font-weight: 600;">${d}</div>
+                    <div style="font-size:12px; font-weight:800; color:var(--blue);">${vT?vT+'h':''}</div>
+                </div>
+            `;
+        }
+        document.getElementById('calModal').classList.add('open');
+    }
+    function closeCalModal(e) { document.getElementById('calModal').classList.remove('open'); }
+
+    // --- SCREENSHOT LOGIC ---
+    function generateCardCaptureHtml() {
+        const mStr = getMonthStr();
+        const [y,m] = mStr.split('-').map(Number);
+        const max = new Date(y,m,0).getDate();
+        const firstDow = new Date(y,m-1,1).getDay();
+        const curD = gridData[mStr]||{};
+        const visible = employees.filter(e => displaySelected.has(e.id));
+        
+        let html = `<div style="padding: 24px; background: #fff; width: 900px; font-family: 'Inter', sans-serif;">
+            <h2 style="text-align:center; color: #4f46e5; margin-bottom: 24px;">Bảng Chấm Công Cá Nhân - Tháng ${m}/${y}</h2>
+            <div style="display: flex; gap: 16px; margin-bottom: 24px; justify-content: center; font-size: 13px; font-weight: 600;">
+                <div style="display:flex; align-items:center; gap:6px;"><div style="width:14px; height:14px; background:#dcfce7; border:1px solid #16a34a; border-radius:3px;"></div> 1 Công</div>
+                <div style="display:flex; align-items:center; gap:6px;"><div style="width:14px; height:14px; background:#dbeafe; border:1px solid #2563eb; border-radius:3px;"></div> 0.5 Công</div>
+                <div style="display:flex; align-items:center; gap:6px;"><div style="width:14px; height:14px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:3px;"></div> Nghỉ</div>
+                <div style="display:flex; align-items:center; gap:6px; color:#2563eb;">+h TC</div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">`;
+        
+        visible.forEach(emp => {
+            html += `<div style="border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; background: #fafafa;">
+                <h4 style="margin: 0 0 12px; font-size: 16px; color: #0f172a;">${emp.name}</h4>
+                <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; text-align:center; font-size:12px; font-weight:600; color:#64748b; margin-bottom:8px;">
+                    <div style="color:#dc2626;">CN</div><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; text-align:center;">`;
+            
+            for(let i=0; i<firstDow; i++) html += `<div></div>`;
+            
+            let sumC=0, sumT=0;
+            for(let d=1; d<=max; d++) {
+                const vC = curD[`${emp.id}_${d}_cong`] ?? 0;
+                const vT = curD[`${emp.id}_${d}_tc`] || '';
+                sumC += vC; sumT += Number(vT)||0;
+                const bgC = vC===1 ? '#dcfce7' : (vC===0.5 ? '#dbeafe' : '#f1f5f9');
+                const bC = vC===1 ? '#16a34a' : (vC===0.5 ? '#2563eb' : '#cbd5e1');
+                
+                html += `
+                    <div style="background:${bgC}; border:1px solid ${bC}; border-radius:6px; height: 50px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding: 6px 0;">
+                        <div style="font-size:11px; color:#0f172a; font-weight: 500;">${d}</div>
+                        <div style="font-size:12px; font-weight:700; color:#2563eb;">${vT?vT+'h':''}</div>
+                    </div>`;
+            }
+            html += `</div>
+                <div style="margin-top: 16px; font-size: 14px; font-weight: 600; text-align: right; color: #0f172a;">
+                    Tổng: <span style="color:#16a34a;">${sumC} công</span> &nbsp;|&nbsp; <span style="color:#2563eb;">${sumT}h TC</span>
+                </div>
+            </div>`;
+        });
+        
+        html += `</div></div>`;
+        return html;
+    }
+
+    function takeTableScreenshotHtml() {
+        const mStr = getMonthStr();
+        const [y,m] = mStr.split('-').map(Number);
+        const max = new Date(y,m,0).getDate();
+        const days = ['CN','T2','T3','T4','T5','T6','T7'];
+        const visible = employees.filter(e => displaySelected.has(e.id));
+        const curD = gridData[mStr] || {};
+
+        let html = `<div style="padding:24px; background:#fff; width:max-content; font-family:'Inter',sans-serif;">
+            <h2 style="text-align:center; color:#4f46e5; margin-bottom:24px;">Bảng Chấm Công - Tháng ${m}/${y}</h2>
+            <table style="border-collapse:collapse; text-align:center; font-size:12px; min-width:100%;">
+                <thead><tr>
+                    <th style="border:1px solid #cbd5e1; padding:8px; background:#f1f5f9;">#</th>
+                    <th style="border:1px solid #cbd5e1; padding:8px; background:#f1f5f9; text-align:left;">Tên NV</th>
+                    <th style="border:1px solid #cbd5e1; padding:8px; background:#f1f5f9;">Loại</th>`;
+
+        for(let d=1; d<=max; d++) {
+            const isSun = new Date(y,m-1,d).getDay()===0;
+            html += `<th style="border:1px solid #cbd5e1; padding:8px; background:${isSun?'#fee2e2':'#f1f5f9'}; color:${isSun?'#dc2626':'#64748b'};">${d}<br><span style="font-size:10px;font-weight:normal;">${days[new Date(y,m-1,d).getDay()]}</span></th>`;
+        }
+        html += `</tr></thead><tbody>`;
+
+        visible.forEach((emp, i) => {
+            let totalC = 0, totalT = 0;
+            for(let d=1; d<=max; d++) {
+                totalC += Number(curD[`${emp.id}_${d}_cong`] ?? 0);
+                totalT += Number(curD[`${emp.id}_${d}_tc`] || 0);
+            }
+
+            let rC = `<tr>
+                <td rowspan="2" style="border:1px solid #cbd5e1; padding:8px;">${i+1}</td>
+                <td rowspan="2" style="border:1px solid #cbd5e1; padding:10px; text-align:left; font-weight:bold; min-width:150px;">
+                    <div style="font-size:13px; color:#0f172a; margin-bottom:5px;">${emp.name}</div>
+                    <div style="font-size:10px; line-height:1.5; white-space:nowrap;">
+                        <span style="color:#16a34a; font-weight:700;">${totalC} công</span>
+                        <span style="color:#94a3b8; margin:0 4px;">•</span>
+                        <span style="color:#2563eb; font-weight:700;">${totalT} giờ TC</span>
+                    </div>
+                </td>
+                <td style="border:1px solid #cbd5e1; padding:8px; color:#16a34a; font-weight:600;">Công</td>`;
+            let rT = `<tr><td style="border:1px solid #cbd5e1; padding:8px; color:#2563eb; font-weight:600;">T.Ca</td>`;
+
+            for(let d=1; d<=max; d++) {
+                const isSun = new Date(y,m-1,d).getDay()===0;
+                const vC = curD[`${emp.id}_${d}_cong`] ?? 0;
+                const vT = curD[`${emp.id}_${d}_tc`] || '';
+                const bg = isSun ? '#fee2e2' : '#ffffff';
+                const textC = vC===1 ? '1' : (vC===0.5 ? '½' : '');
+                const colorC = vC===1 ? '#16a34a' : '#2563eb';
+                rC += `<td style="border:1px solid #cbd5e1; padding:8px; background:${bg}; color:${colorC}; font-weight:bold;">${textC}</td>`;
+                rT += `<td style="border:1px solid #cbd5e1; padding:8px; background:${bg}; color:#2563eb; font-weight:bold;">${vT||''}</td>`;
+            }
+            rC += `</tr>`;
+            rT += `</tr>`;
+            html += rC + rT;
+        });
+
+        html += `</tbody></table></div>`;
+        return html;
+    }
+
+    function takeScreenshot() {
+        showToast('Đang tạo ảnh, vui lòng đợi...');
+        let htmlToCapture = currentView === 'card' ? generateCardCaptureHtml() : takeTableScreenshotHtml();
+        
+        const tempDiv = document.createElement('div');
+        tempDiv.style.position = 'absolute';
+        tempDiv.style.top = '0px';
+        tempDiv.style.left = '0px';
+        tempDiv.style.zIndex = '-1';
+        tempDiv.style.opacity = '0';
+        tempDiv.style.width = 'max-content';
+        tempDiv.innerHTML = htmlToCapture;
+        document.body.appendChild(tempDiv);
+        
+        setTimeout(() => {
+            html2canvas(tempDiv.firstElementChild, { 
+                scale: 2, 
+                backgroundColor: '#ffffff',
+                windowWidth: tempDiv.firstElementChild.scrollWidth,
+                windowHeight: tempDiv.firstElementChild.scrollHeight
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = currentView === 'card' ? `ChamCong_The_${getMonthStr()}.png` : `ChamCong_Bang_${getMonthStr()}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+                document.body.removeChild(tempDiv);
+            });
+        }, 300);
+    }
+
+    function openPayrollCaptureModal() {
+        capturePayrollSelected = new Set(payrollSelected.size ? payrollSelected : employees.map(e => e.id));
+        renderCapturePayrollChecklist();
+        document.getElementById('payrollCaptureModal').classList.add('open');
+    }
+
+    function closePayrollCaptureModal(e) { document.getElementById('payrollCaptureModal').classList.remove('open'); }
+
+    function renderCapturePayrollChecklist() {
+        const c = document.getElementById('capturePayrollChecklist');
+        c.innerHTML = '';
+        employees.forEach(emp => {
+            c.innerHTML += `<label class="check-item"><input type="checkbox" ${capturePayrollSelected.has(emp.id)?'checked':''} onchange="toggleCapturePayroll('${emp.id}', this.checked)"> ${emp.name}</label>`;
+        });
+    }
+
+    function toggleCapturePayroll(id, checked) {
+        checked ? capturePayrollSelected.add(id) : capturePayrollSelected.delete(id);
+        renderCapturePayrollChecklist();
+    }
+
+    function setCapturePayrollSelect(val) {
+        capturePayrollSelected = val ? new Set(employees.map(e => e.id)) : new Set();
+        renderCapturePayrollChecklist();
+    }
+
+    async function captureSelectedPayrollCards() {
+        const ids = [...capturePayrollSelected];
+        if(ids.length === 0) return showToast('Chưa chọn nhân viên nào!');
+        closePayrollCaptureModal();
+        showToast(`Đang tạo ${ids.length} phiếu lương...`);
+        for (const empId of ids) {
+            const el = document.getElementById('card-payroll-' + empId);
+            if (!el) continue;
+            const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff' });
+            const emp = employees.find(e => e.id === empId);
+            const safeName = (emp?.name || empId).replace(/[\/:*?"<>|]/g, '_');
+            const link = document.createElement('a');
+            link.download = `Phieu_Luong_${safeName}_${getMonthStr()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            await new Promise(resolve => setTimeout(resolve, 180));
+        }
+        showToast('Đã chụp xong phiếu lương!');
+    }
+
+    // --- BẢNG LƯƠNG ---
+    function renderPayroll() {
+        const c = document.getElementById('payrollWrapper');
+        c.innerHTML = '';
+        const mStr = getMonthStr();
+        const [y,m] = mStr.split('-').map(Number);
+        const max = new Date(y,m,0).getDate();
+        const curD = gridData[mStr] || {};
+        
+        let sumTotalNet = 0, sumTotalDays = 0, sumTotalAdv = 0;
+        const visible = employees.filter(e => payrollSelected.has(e.id));
+        
+        if(visible.length === 0) {
+            c.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">Đang ẩn tất cả nhân viên.</div>';
+            document.getElementById('grandTotalNetPay').innerText = '0 đ';
+            document.getElementById('grandTotalDays').innerText = '0';
+            document.getElementById('grandTotalAdv').innerText = '0 đ';
+            return;
+        }
+
+        visible.forEach(emp => {
+            const rates = getEmpRateForMonth(emp.id, mStr);
+            let tDays=0, tOt=0, normDays=0, sunDays=0;
+            for(let d=1; d<=max; d++) {
+                const sun = new Date(y,m-1,d).getDay()===0;
+                const vC = curD[`${emp.id}_${d}_cong`] || 0;
+                const vT = curD[`${emp.id}_${d}_tc`] || 0;
+                tDays += vC; tOt += vT;
+                if(sun) sunDays += vC; else normDays += vC;
+            }
+            
+            const payDays = (normDays * rates.rate) + (sunDays * rates.rate * 1.5);
+            const payOt = tOt * (rates.otRate * 1.5);
+            const tEarned = payDays + payOt;
+            const tAdv = advData.filter(a => a.m === mStr && a.emp === emp.id).reduce((s,i)=>s+i.amt, 0);
+            const net = tEarned - tAdv;
+            
+            sumTotalNet += net; sumTotalDays += tDays; sumTotalAdv += tAdv;
+            
+            c.innerHTML += `
+                <div class="payroll-card" id="card-payroll-${emp.id}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed var(--border); padding-bottom:12px;">
+                        <div>
+                            <div style="font-size:16px; font-weight:700;">${emp.name}</div>
+                            <div style="font-size:12px; color:var(--text-muted);">Lương: ${rates.rate.toLocaleString('vi-VN')}đ</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">THỰC NHẬN</div>
+                            <div style="font-size:18px; font-weight:800; color:var(--green);">${formatMoney(net)}</div>
+                        </div>
+                    </div>
+                    <div class="payroll-grid">
+                        <div class="payroll-item"><label>Ngày công (CN x1.5)</label><span>${tDays} ngày</span></div>
+                        <div class="payroll-item"><label>Tăng ca (x1.5)</label><span>${tOt} giờ</span></div>
+                        <div class="payroll-item"><label>Tiền công</label><span>${formatMoney(tEarned)}</span></div>
+                        <div class="payroll-item"><label>Đã ứng</label><span style="color:var(--red);">${formatMoney(tAdv)}</span></div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        document.getElementById('grandTotalNetPay').innerText = formatMoney(sumTotalNet);
+        document.getElementById('grandTotalDays').innerText = sumTotalDays;
+        document.getElementById('grandTotalAdv').innerText = formatMoney(sumTotalAdv);
+    }
+
+    // --- TẠM ỨNG ---
+    document.getElementById('formAdvance').addEventListener('submit', function(e) {
+        e.preventDefault();
+        advData.push({
+            id: 'ADV_'+Date.now(),
+            emp: document.getElementById('advEmp').value,
+            date: document.getElementById('advDate').value,
+            amt: parseSignedMoney(document.getElementById('advAmount').value),
+            note: document.getElementById('advNote').value.trim(),
+            m: getMonthStr()
+        });
+        localStorage.setItem('sys_advances', JSON.stringify(advData));
+        this.reset();
+        showToast('Đã thêm tạm ứng!');
+        renderAdvances();
+        renderPayroll();
+    });
+
+    function renderAdvances() {
+        const c = document.getElementById('advList');
+        c.innerHTML = '';
+        const mStr = getMonthStr();
+        const filtered = advData.filter(a => a.m === mStr).sort((a,b)=>b.date.localeCompare(a.date));
+        let sAdv = 0;
+        
+        filtered.forEach(adv => {
+            const emp = employees.find(e => e.id === adv.emp);
+            sAdv += adv.amt;
+            c.innerHTML += `
+                <div class="emp-card" style="padding:14px; flex-direction:row; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <div style="font-weight:700; font-size:14px;">${emp?emp.name:'NV đã xóa'}</div>
+                        <div style="font-size:12px; color:var(--text-muted);">${adv.note||'Tạm ứng'} • ${adv.date}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span style="font-weight:700; color:var(--red); font-size:16px;">-${formatMoney(adv.amt)}</span>
+                        <button class="btn btn-danger" style="padding:6px 8px;" onclick="delAdv('${adv.id}')"><span class="mui-icon" style="font-size:18px;">delete</span></button>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('tabAdvanceTotal').innerText = formatMoney(sAdv);
+    }
+
+    function delAdv(id) {
+        if(confirm('Xóa khoản tạm ứng này?')){
+            advData = advData.filter(a => a.id !== id);
+            localStorage.setItem('sys_advances', JSON.stringify(advData));
+            renderAdvances();
+            renderPayroll();
+            showToast('Đã xóa tạm ứng');
+        }
+    }
+
+    // --- NHÂN VIÊN ---
+    document.getElementById('formEmployee').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nId = 'EMP_'+Date.now();
+        employees.push({
+            id: nId,
+            name: document.getElementById('empName').value.trim(),
+            cccd: document.getElementById('empCCCD').value.trim(),
+            phone: document.getElementById('empPhone').value.trim(),
+            defaultRate: parseMoney(document.getElementById('empRate').value),
+            defaultOt: parseMoney(document.getElementById('empOt').value)
+        });
+        localStorage.setItem('sys_employees', JSON.stringify(employees));
+        this.reset();
+        showToast('Đã thêm NV!');
+        renderAll();
+    });
+
+    function renderEmployees() {
+        const c = document.getElementById('empList');
+        c.innerHTML = '';
+        const mStr = getMonthStr();
+        
+        employees.forEach(emp => {
+            const rates = getEmpRateForMonth(emp.id, mStr);
+            c.innerHTML += `
+                <div class="emp-card" style="padding:16px; margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px;">
+                        <input type="text" class="inline-edit" value="${emp.name}" style="font-size:16px; font-weight:700; color:var(--primary);" onchange="updEmp('${emp.id}', 'name', this.value)">
+                        <button class="btn btn-danger" style="padding:6px 12px;" onclick="delEmp('${emp.id}')"><span class="mui-icon" style="font-size:18px;">delete</span> Xóa</button>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <div style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-muted);">
+                            SĐT <input type="text" class="inline-edit" value="${emp.phone||''}" placeholder="Trống" onchange="updEmp('${emp.id}','phone',this.value)">
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-muted);">
+                            CCCD <input type="text" class="inline-edit" value="${emp.cccd||''}" placeholder="Trống" onchange="updEmp('${emp.id}','cccd',this.value)">
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-muted);">
+                            L.Ngày <input type="text" class="inline-edit" value="${rates.rate.toLocaleString('vi-VN')}" oninput="formatInputMoney(this)" onchange="updRate('${emp.id}','rate',this.value)" style="color:var(--text-main); font-weight:700;">
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-muted);">
+                            TC/h <input type="text" class="inline-edit" value="${rates.otRate.toLocaleString('vi-VN')}" oninput="formatInputMoney(this)" onchange="updRate('${emp.id}','otRate',this.value)" style="color:var(--text-main); font-weight:700;">
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function updEmp(id, field, val) {
+        const emp = employees.find(e=>e.id===id);
+        if(emp) {
+            emp[field] = val.trim();
+            localStorage.setItem('sys_employees', JSON.stringify(employees));
+            renderAll();
+            showToast('Đã lưu thông tin');
+        }
+    }
+
+    function updRate(id, type, valStr) {
+        const mStr = getMonthStr();
+        const val = parseMoney(valStr);
+        if(!monthlyRates[mStr]) monthlyRates[mStr] = {};
+        if(!monthlyRates[mStr][id]) {
+            const emp = employees.find(e=>e.id===id);
+            monthlyRates[mStr][id] = { rate: emp.defaultRate, otRate: emp.defaultOt };
+        }
+        monthlyRates[mStr][id][type] = val;
+        localStorage.setItem('sys_monthly_rates', JSON.stringify(monthlyRates));
+        renderPayroll();
+        showToast('Đã cập nhật mức lương');
+    }
+
+    function delEmp(id) {
+        if(confirm('Xóa nhân viên này? Dữ liệu chấm công cũ vẫn còn nhưng không hiện tên.')){
+            employees = employees.filter(e=>e.id!==id);
+            localStorage.setItem('sys_employees', JSON.stringify(employees));
+            renderAll();
+        }
+    }
+
+    renderAll();
+</script>
+</body>
+</html>
